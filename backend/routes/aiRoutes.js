@@ -8,9 +8,9 @@ const protect = require(
 
 const {
   generateSummary,
-} = require(
-  "../controllers/aiController"
-);
+  generateFlashcards,
+  chatWithNote,
+} = require("../controllers/aiController");
 
 console.log("protect =", typeof protect);
 console.log("generateSummary =", typeof generateSummary);
@@ -19,6 +19,19 @@ router.post(
   "/summary/:id",
   protect,
   generateSummary
+);
+
+
+router.post(
+  "/flashcards/:id",
+  protect,
+  generateFlashcards
+);
+
+router.post(
+  "/chat/:id",
+  protect,
+  chatWithNote
 );
 
 module.exports = router;

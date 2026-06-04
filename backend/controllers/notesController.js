@@ -86,7 +86,34 @@ const getNoteById = async (req, res) => {
 
 };
 
+const getDashboardStats = async (req, res) => {
+  try {
+    const notes = await Note.find({
+      uploadedBy: req.user.id,
+    });
 
+    const totalNotes = notes.length;
+
+    const totalSummaries = notes.filter(
+      (note) => note.summary
+    ).length;
+
+    const totalFlashcards = notes.filter(
+      (note) => note.flashcards?.length > 0
+    ).length;
+
+    res.json({
+      totalNotes,
+      totalSummaries,
+      totalFlashcards,
+    });
+
+  } catch (error) {
+    res.status(500).json({
+      message: error.message,
+    });
+  }
+};
 
 const getNotes = async (req, res) => {
 
@@ -179,9 +206,10 @@ const deleteNote = async (req, res) => {
 };
 
 module.exports = {
-    uploadNote,
-    getNoteById,
-    getNotes,
-    updateNote,
-    deleteNote
+  uploadNote,
+  getNoteById,
+  getNotes,
+  updateNote,
+  deleteNote,
+  getDashboardStats,
 };

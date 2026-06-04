@@ -7,11 +7,12 @@ const protect = require("../middleware/authMiddleware");
 const upload = require("../middleware/uploadMiddleware");
 
 const {
-    uploadNote,
-    getNoteById,
-    getNotes,
-    updateNote,
-    deleteNote
+  uploadNote,
+  getNoteById,
+  getNotes,
+  updateNote,
+  deleteNote,
+  getDashboardStats,
 } = require("../controllers/notesController");
 
 // Get all notes of logged-in user
@@ -26,6 +27,12 @@ router.get(
     "/:id",
     protect,
     getNoteById
+);
+// Get dashboard stats
+router.get(
+  "/stats/dashboard",
+  protect,
+  getDashboardStats
 );
 
 // Update note title
