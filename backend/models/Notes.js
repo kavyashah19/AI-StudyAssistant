@@ -1,30 +1,37 @@
 const mongoose = require("mongoose");
 
-const noteSchema = new mongoose.Schema({
+const noteSchema = new mongoose.Schema(
+  {
     title: {
-        type: String,
-        required: true
+      type: String,
+      required: true,
     },
 
-    fileName:{
-        type:String
+    fileName: {
+      type: String,
     },
 
-    filePath:{
-        type:String
+    filePath: {
+      type: String,
     },
 
-    extractedText:{
-        type:String
+    extractedText: {
+      type: String,
     },
 
-    uploadedBy:{
-        type:mongoose.Schema.Types.ObjectId,
-        ref:"User"
-    }
-},
-{
-    timestamps:true
-});
+    uploadedBy: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+    },
 
-module.exports = mongoose.model("Note",noteSchema);
+    summary: {
+      type: String,
+      default: "",
+    },
+  },
+  {
+    timestamps: true,
+  }
+);
+
+module.exports = mongoose.model("Note", noteSchema);
